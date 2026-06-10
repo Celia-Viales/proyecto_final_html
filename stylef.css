@@ -1,0 +1,116 @@
+.login-box {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 15px 15px;
+            position: relative;
+            overflow: hidden;
+            font-family: sans-serif;
+            margin-bottom: 20px;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.2);
+            width: 400px;
+            
+        }
+        .login-header h2 {
+            margin: 0;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            display: inline;
+            color: white;
+        }
+        .login-header h2 span {
+            color: #e61e2a;
+        }
+        .plus-icon {
+            float: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .divider {
+            border-top: 1px dotted #555;
+            margin: 15px 0;
+        }
+        .login-box label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            margin-bottom: 5px;
+        }
+        .login-box input[type="text"], 
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: none;
+            box-sizing: border-box;
+            background: white;
+            color: black;
+        }
+        .options label {
+            text-transform: none;
+            font-size: 0.7rem;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+        }
+        .options input {
+            margin-right: 8px;
+        }
+        .btn-gray {
+            background-color: #bcbcbc;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 10px auto;
+            font-weight: bold;
+            color: #444;
+            text-transform: uppercase;
+        
+        }
+       
+        .ribbon {
+            background-color: #e61e2a;
+            color: white;
+            position: absolute;
+            bottom: 20px;
+            right: -45px;
+            transform: rotate(-45deg);
+            width: 170px;
+            text-align: center;
+            padding: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.6rem;
+        }
+        
+.login-box input[type="text"], 
+.login-box input[type="password"] {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid transparent; 
+    box-sizing: border-box;
+    background: white;
+    color: black;
+    transition: all 0.3s ease;
+}
+
+.login-box input[type="text"]:hover, 
+.login-box input[type="password"]:hover {
+    transform: scale(1.02); 
+    border: 1px solid #e61e2a; 
+    outline: none;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('fondo\ formulario.jfif');
+    }

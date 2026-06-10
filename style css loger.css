@@ -1,0 +1,358 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f5e8e8; 
+    color: #333;
+    display: block; 
+    line-height: 1.6;
+}
+
+.main-container {
+    width: 100%; 
+    max-width: 1300px; 
+    margin: 0 auto;    
+    background-color: transparent;
+    padding: 0 15px;
+}
+
+.block {
+    margin-bottom: 30px;
+}
+
+header.header-brand {
+    background-color: #1d1c1c;
+    color: #faf8f8;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    padding: 20px 15px;
+    text-align: left;
+    text-transform: uppercase;
+}
+nav.nav-bar {
+    background-color: #f0ebeb;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 130px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #030303;
+}
+
+nav.nav-bar a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 8px 15px;
+    transition: color 0.2s, background-color 0.2s;
+    border-radius: 4px; 
+    text-transform: uppercase;
+}
+
+nav.nav-bar a:hover {
+    background-color: #f0f0f0;
+    color: #e21414;
+}
+
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.portfolio-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.grid-column {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px; 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.grid-column img {
+    order: 1; 
+    width: 100%;           
+    height: 250px;        
+    margin-bottom: 0;  
+}
+
+.project-card {
+    order: 2;
+    color: #c0392b; 
+    background-color: transparent;
+    padding: 89px 20px 5px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.grid-column h3 {
+    order: 3; 
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    padding: 5px 20px 10px;
+    color: #000000;
+}
+
+.grid-footer-text {
+    order: 4; 
+    padding: 0 20px 20px;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+aside.sidebar {
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #111;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 20px;
+}
+
+.sidebar-item {
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 15px;
+    font-size: 0.9rem;
+    color: #353434;
+    border-radius: 6px; 
+}
+
+.sidebar img {
+    width: 100%;           
+    height: auto;        
+    border-radius: 4px;  
+    margin-top: 15px;
+}
+
+.sidebar p a {
+    color: #dd0909;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.featured-section {
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.section-title-full {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #111;
+    text-transform: uppercase;
+}
+
+.featured-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.item-box {
+    padding: 15px;
+    border: 1px solid #353434;
+    background-color: #f9f9f9 !important; 
+    text-align: center;
+    border-radius: 4px; 
+    transition: background-color 0.2s ease;
+}
+
+.item-box:hover {
+    background-color: #b3adad !important;
+    transform: none; 
+}
+
+.item-box a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+footer.main-footer {
+    background-color: #1f1e1e;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    margin-top: 40px;
+    border-radius: 6px 6px ; 
+}
+
+footer .footer-links span {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+
+footer ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+footer ul li {
+    font-size: 0.9rem;
+    color: #b3aeae;
+    cursor: pointer;
+}
+
+footer ul li:hover {
+    color: #fff;
+    background-color: #443f3f;
+    border-radius: 20%;
+}
+
+@media (max-width: 770px) {
+    .content-wrapper, .featured-items, .portfolio-grid-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-container {
+        padding: 0;
+    }
+
+    header.header-brand, nav.nav-bar {
+        padding: 15px;
+    }
+    
+    footer.main-footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+.block {
+    margin-bottom: 30px;
+}
+
+.featured-section {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.section-title-full {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #111111;
+    text-transform: uppercase;
+}
+
+.featured-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.item-box {
+    padding: 15px;
+    border: 1px solid #353434;
+    background-color: #f9f9f9 !important;
+    text-align: center;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.item-box:hover {
+    background-color: #b3adad !important;
+}
+
+.item-box a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.social-icon {
+    width: 40px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+.item-box a:hover .social-icon {
+    transform: scale(1.1);
+}
+
+@media (max-width: 770px) {
+    .featured-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+footer ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+footer ul li {
+    display: flex;
+    align-items: center;
+}
+
+.footer-icon {
+    width: 25px;
+    height: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+footer ul li a:hover .footer-icon {
+    opacity: 0.7;
+}
+header.header-brand {
+    background-color: #633d3d;
+    
+    background-image: url('rockstar\ fondo.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    color: #e7e2e2;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    padding: 60px 15px; 
+    text-align: left;
+    text-transform: uppercase;
+}

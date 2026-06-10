@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rockstar Posting Page</title>
+     <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-title-bar {
+            background-color: #1f1e1e;
+            color: #fff;
+            padding: 18px 15px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 6px solid #e21414;
+        }
+
+        .recientes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .noticia-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .noticia-card:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .noticia-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .noticia-card .card-body {
+            padding: 15px 18px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .noticia-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #e21414;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .noticia-card h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: #111;
+            margin-bottom: 10px;
+        }
+
+        .noticia-card p {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        .noticia-card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .noticia-fecha {
+            font-size: 0.78rem;
+            color: #999;
+        }
+
+        .noticia-leer {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #e21414;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .noticia-leer:hover { text-decoration: underline; }
+
+        /* Tarjeta destacada (ocupa 2 columnas) */
+        .noticia-card.destacada {
+            grid-column: span 2;
+            flex-direction: row;
+        }
+
+        .noticia-card.destacada img {
+            width: 45%;
+            height: auto;
+            border-radius: 0;
+        }
+
+        .noticia-card.destacada .card-body {
+            padding: 25px;
+        }
+
+        .noticia-card.destacada h3 {
+            font-size: 1.4rem;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filtro-btn {
+            padding: 7px 18px;
+            border: 2px solid #1f1e1e;
+            background: transparent;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+
+        .filtro-btn:hover, .filtro-btn.activo {
+            background: #1f1e1e;
+            color: #fff;
+        }
+
+        .filtro-btn.rojo {
+            border-color: #e21414;
+            color: #e21414;
+        }
+
+        .filtro-btn.rojo:hover, .filtro-btn.rojo.activo {
+            background: #e21414;
+            color: #fff;
+        }
+
+        @media (max-width: 770px) {
+            .recientes-grid { grid-template-columns: 1fr; }
+            .noticia-card.destacada { flex-direction: column; grid-column: span 1; }
+            .noticia-card.destacada img { width: 100%; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+
+        <header class="header-brand block">
+            ROCKSTAR POSTING PAGE
+        </header>
+
+        <!-- NAV -->
+        <nav class="nav-bar block">
+            <a href="proyecto.htm">INICIO</a>
+            <a href="recientes.html" style="color:#e21414;">RECIENTES</a>
+            <a href="consultas.html">CONSULTAS</a>
+            <a href="contactos.html">CONTACTOS</a>
+            <a href="formulario.htm">INICIO DE SESIÓN</a>
+        </nav>
+
+        <!-- TÍTULO -->
+        <div class="page-title-bar block">📰 Noticias Recientes</div>
+
+        <!-- FILTROS -->
+        <div class="filtros block">
+            <button class="filtro-btn activo" onclick="filtrar('todos', this)">Todos</button>
+            <button class="filtro-btn rojo" onclick="filtrar('gta', this)">GTA</button>
+            <button class="filtro-btn rojo" onclick="filtrar('rdr', this)">Red Dead</button>
+            <button class="filtro-btn rojo" onclick="filtrar('empresa', this)">Empresa</button>
+        </div>
+
+        <!-- GRID DE NOTICIAS -->
+        <div class="recientes-grid block" id="grid-noticias">
+
+            <!-- DESTACADA -->
+            <div class="noticia-card destacada" data-cat="gta">
+                <img src="gta6 no.jpg" alt="GTA VI">
+                <div class="card-body">
+                    <p class="noticia-tag">🔥 Destacado — GTA</p>
+                    <h3>!!No habrá más retrasos para GTA 6</h3>
+                    <p>El retraso de GTA VI ha sido un duro golpe para todos. Aunque no todo son malas noticias, Rockstar Games no nos ha recompensado dándonos algún nuevo avance del juego, pero al menos sabemos que nos van a traer un premio de consolación dándonos algo de uno de sus títulos más queridos: Red Dead Redemption.</p>
+                    <div class="card-footer">
+                        <span class="noticia-fecha">12 de marzo, 2026</span>
+                        <a href="#" class="noticia-leer">Leer más →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="noticia-card" data-cat="empresa">
+                <img src="gta carreras.jpg" alt="Rockstar">
+                <div class="card-body">
+                    <p class="noticia-tag">Empresa</p>
+                    <h3>Triple de recompensas en las series de carreras de la comunidad</h3>
+                    <p>Novedades de GTA Online a partir del 12 de marzo de 2026: triple de recompensas en series de carreras de la comunidad y mucho más.</p>
+                    <div class="card-footer">
+                        <span class="noticia-fecha">10 de marzo, 2026</span>
+                        <a href="#" class="noticia-leer">Leer más →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="noticia-card" data-cat="rdr">
+                <img src="red dead.jpg" alt="RDR2">
+                <div class="card-body">
+                    <p class="noticia-tag">Red Dead Redemption</p>
+                    <h3>Red Dead Redemption 2 esconde un nuevo misterio casi ocho años después</h3>
+                    <p>Los fans acaban de descubrir un nuevo easter egg que podría formar parte de un misterio aún mayor, reafirmando la reputación de Rockstar Games como estudio obsesionado con ocultar secretos.</p>
+                    <div class="card-footer">
+                        <span class="noticia-fecha">8 de marzo, 2026</span>
+                        <a href="#" class="noticia-leer">Leer más →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="noticia-card" data-cat="gta">
+                <img src="5 de junio.jpg" alt="GTA Online">
+                <div class="card-body">
+                    <p class="noticia-tag">GTA Online</p>
+                    <h3>Nuevas misiones de contacto llegan a GTA Online esta semana</h3>
+                    <p>Rockstar ha lanzado una tanda de misiones inéditas para GTA Online con recompensas dobles durante toda la semana del 5 de junio de 2026.</p>
+                    <div class="card-footer">
+                        <span class="noticia-fecha">5 de junio, 2026</span>
+                        <a href="#" class="noticia-leer">Leer más →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div class="noticia-card" data-cat="empresa">
+                <img src="estadistica.jpg" alt="Rockstar">
+                <div class="card-body">
+                    <p class="noticia-tag">Empresa</p>
+                    <h3>Rockstar Games alcanza récord histórico de jugadores activos</h3>
+                    <p>La compañía reportó el mayor número de jugadores simultáneos en su historia, impulsado principalmente por GTA Online y el anuncio de nuevas actualizaciones.</p>
+                    <div class="card-footer">
+                        <span class="noticia-fecha">1 de junio, 2026</span>
+                        <a href="#" class="noticia-leer">Leer más →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 6 -->
+            <div class="noticia-card" data-cat="rdr">
+                <img src="actu red.jpg" alt="RDR">
+                <div class="card-body">
+                    <p class="noticia-tag">Red Dead Online</p>
+                    <h3>Red Dead Online recibe parche de estabilidad tras meses de silencio</h3>
+                    <p>Después de meses sin actualizaciones, Rockstar lanzó un parche técnico que corrige varios errores de conectividad y mejora el rendimiento general en consolas.</p>
+                    <div class="card-footer">
+                        <span class="noticia-fecha">28 de mayo, 2026</span>
+                        <a href="#" class="noticia-leer">Leer más ></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="main-footer block">
+            <div class="footer-links">
+                <span>yavar smith cisneros perez</span>
+            </div>
+            <ul>
+                <li><a href="#"><img src="instagram_icon.png" class="footer-icon" alt="Instagram"></a></li>
+                <li><a href="#"><img src="facebook_icon.png" class="footer-icon" alt="Facebook"></a></li>
+                <li><a href="#"><img src="wasap_icon.png" class="footer-icon" alt="WhatsApp"></a></li>
+            </ul>
+        </footer>
+
+    </div>
+
+    <script>
+        function filtrar(cat, btn) {
+            document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+            btn.classList.add('activo');
+
+            document.querySelectorAll('.noticia-card').forEach(card => {
+                if (cat === 'todos' || card.dataset.cat === cat) {
+                    card.style.display = '';
+                    // Destacada pierde su estilo especial si está filtrada sola
+                    if (cat !== 'todos' && card.classList.contains('destacada')) {
+                        card.style.gridColumn = 'span 1';
+                        card.style.flexDirection = 'column';
+                        card.querySelector('img').style.width = '100%';
+                        card.querySelector('img').style.height = '200px';
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

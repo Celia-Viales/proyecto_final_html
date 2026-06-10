@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rockstar Posting Page</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-title-bar {
+            background-color: #1f1e1e;
+            color: #fff;
+            padding: 18px 15px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 6px solid #e21414;
+        }
+
+        .consultas-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        /* FORMULARIO */
+        .form-box {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 30px;
+        }
+
+        .form-box h2 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #111;
+            border-bottom: 2px solid #e21414;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #333;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: #333;
+            transition: border-color 0.2s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e21414;
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 13px;
+            background: #e21414;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 5px;
+        }
+
+        .btn-enviar:hover { background: #b80f0f; }
+
+        .msg-exito {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .msg-error {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* CONSULTAS FRECUENTES */
+        .faq-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-box h2 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #111;
+            border-bottom: 2px solid #1f1e1e;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .faq-pregunta {
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .faq-pregunta:hover { background: #f5f5f5; }
+
+        .faq-pregunta .icono {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #e21414;
+            transition: transform 0.3s;
+        }
+
+        .faq-respuesta {
+            display: none;
+            padding: 0 18px 15px;
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.6;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+
+        .faq-item.abierto .faq-respuesta { display: block; }
+        .faq-item.abierto .icono { transform: rotate(45deg); }
+
+        @media (max-width: 770px) {
+            .consultas-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+
+        <header class="header-brand block">ROCKSTAR POSTING PAGE</header>
+
+        <nav class="nav-bar block">
+            <a href="proyecto.htm">INICIO</a>
+            <a href="recientes.html">RECIENTES</a>
+            <a href="consultas.html" style="color:#e21414;">CONSULTAS</a>
+            <a href="contactos.html">CONTACTOS</a>
+            <a href="formulario.htm">INICIO DE SESIÓN</a>
+        </nav>
+
+        <div class="page-title-bar block">❓ Consultas</div>
+
+        <div class="consultas-wrapper block">
+
+            <!-- FORMULARIO DE CONSULTA -->
+            <div class="form-box">
+                <h2>Envía tu consulta</h2>
+
+                <div class="form-group">
+                    <label>Tu nombre</label>
+                    <input type="text" id="c-nombre" placeholder="Ej: Carlos Mendoza">
+                </div>
+
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="c-correo" placeholder="tucorreo@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Tema de la consulta</label>
+                    <select id="c-tema">
+                        <option value="">— Selecciona un tema —</option>
+                        <option value="GTA VI">GTA VI</option>
+                        <option value="GTA Online">GTA Online</option>
+                        <option value="Red Dead Redemption">Red Dead Redemption</option>
+                        <option value="Red Dead Online">Red Dead Online</option>
+                        <option value="Otros juegos">Otros juegos de Rockstar</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tu consulta</label>
+                    <textarea id="c-mensaje" placeholder="Escribe aquí tu pregunta o consulta..."></textarea>
+                </div>
+
+                <button class="btn-enviar" onclick="enviarConsulta()">Enviar consulta</button>
+
+                <div class="msg-exito" id="msg-exito">¡Consulta enviada! Te responderemos pronto.</div>
+                <div class="msg-error" id="msg-error">Error al enviar. Intenta de nuevo.</div>
+            </div>
+
+            <!-- PREGUNTAS FRECUENTES -->
+            <div class="faq-box">
+                <h2>Preguntas frecuentes</h2>
+
+                <div class="faq-item">
+                    <div class="faq-pregunta" onclick="toggleFaq(this)">
+                        ¿Cuándo sale GTA VI? <span class="icono">+</span>
+                    </div>
+                    <div class="faq-respuesta">
+                        Rockstar Games ha confirmado que GTA VI llegará en 2026 para PS5 y Xbox Series X|S. La versión de PC se espera posterior al lanzamiento en consolas.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-pregunta" onclick="toggleFaq(this)">
+                        ¿GTA Online seguirá activo con GTA VI? <span class="icono">+</span>
+                    </div>
+                    <div class="faq-respuesta">
+                        Sí. Rockstar ha confirmado que GTA Online continuará siendo soportado y recibirá actualizaciones incluso después del lanzamiento de GTA VI.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-pregunta" onclick="toggleFaq(this)">
+                        ¿Habrá nuevo contenido para Red Dead Online? <span class="icono">+</span>
+                    </div>
+                    <div class="faq-respuesta">
+                        Rockstar ha reducido el soporte de Red Dead Online significativamente desde 2022, enfocando sus recursos en GTA Online y el desarrollo de GTA VI.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-pregunta" onclick="toggleFaq(this)">
+                        ¿Dónde puedo comprar juegos de Rockstar? <span class="icono">+</span>
+                    </div>
+                    <div class="faq-respuesta">
+                        Puedes adquirirlos en la Rockstar Games Launcher (PC), PlayStation Store, Xbox Store, Steam y tiendas físicas autorizadas.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-pregunta" onclick="toggleFaq(this)">
+                        ¿Cómo reporto un bug en GTA Online? <span class="icono">+</span>
+                    </div>
+                    <div class="faq-respuesta">
+                        Puedes reportar bugs y problemas técnicos directamente en el Rockstar Support: support.rockstargames.com, o a través del menú de reporte dentro del juego.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="main-footer block">
+            <div class="footer-links">
+                <span>yavar smith cisneros perez</span>
+            </div>
+            <ul>
+                <li><a href="#"><img src="instagram_icon.png" class="footer-icon" alt="Instagram"></a></li>
+                <li><a href="#"><img src="facebook_icon.png" class="footer-icon" alt="Facebook"></a></li>
+                <li><a href="#"><img src="wasap_icon.png" class="footer-icon" alt="WhatsApp"></a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script>
+        async function enviarConsulta() {
+            const nombre  = document.getElementById('c-nombre').value.trim();
+            const correo  = document.getElementById('c-correo').value.trim();
+            const tema    = document.getElementById('c-tema').value;
+            const mensaje = document.getElementById('c-mensaje').value.trim();
+
+            if (!nombre || !correo || !tema || !mensaje) {
+                alert('Por favor completa todos los campos.');
+                return;
+            }
+
+            try {
+                const res = await fetch('http://localhost:3000/consulta', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, correo, tema, mensaje })
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    document.getElementById('msg-exito').style.display = 'block';
+                    document.getElementById('msg-error').style.display = 'none';
+                    document.getElementById('c-nombre').value = '';
+                    document.getElementById('c-correo').value = '';
+                    document.getElementById('c-tema').value = '';
+                    document.getElementById('c-mensaje').value = '';
+                } else {
+                    document.getElementById('msg-error').style.display = 'block';
+                }
+            } catch (e) {
+                document.getElementById('msg-error').style.display = 'block';
+            }
+        }
+
+        function toggleFaq(el) {
+            el.parentElement.classList.toggle('abierto');
+        }
+    </script>
+</body>
+</html>

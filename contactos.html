@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rockstar Posting Page</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-title-bar {
+            background-color: #1f1e1e;
+            color: #fff;
+            padding: 18px 15px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 6px solid #e21414;
+        }
+
+        .contactos-wrapper {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        /* FORMULARIO */
+        .form-box {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 30px;
+        }
+
+        .form-box h2 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #111;
+            border-bottom: 2px solid #e21414;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #333;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: #333;
+            transition: border-color 0.2s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e21414;
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 13px;
+            background: #e21414;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 5px;
+        }
+
+        .btn-enviar:hover { background: #b80f0f; }
+
+        .msg-exito {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .msg-error {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* INFO LATERAL */
+        .info-lateral {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .info-icono {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .info-texto h4 {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #111;
+            margin-bottom: 5px;
+        }
+
+        .info-texto p, .info-texto a {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .info-texto a:hover { color: #e21414; }
+
+        /* REDES SOCIALES */
+        .redes-card {
+            background: #1f1e1e;
+            border-radius: 6px;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .redes-card h4 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #fff;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        .redes-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .red-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: #2e2d2d;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #ccc;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .red-item:hover { background: #e21414; color: #fff; }
+        .red-item span { font-size: 1.3rem; }
+
+        @media (max-width: 770px) {
+            .contactos-wrapper { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+
+        <header class="header-brand block">ROCKSTAR POSTING PAGE</header>
+
+        <nav class="nav-bar block">
+            <a href="proyecto.htm">INICIO</a>
+            <a href="recientes.html">RECIENTES</a>
+            <a href="consultas.html">CONSULTAS</a>
+            <a href="contactos.html" style="color:#e21414;">CONTACTOS</a>
+            <a href="formulario.htm">INICIO DE SESIÓN</a>
+        </nav>
+
+        <div class="page-title-bar block">📬 Contactos</div>
+
+        <div class="contactos-wrapper block">
+
+            <!-- FORMULARIO -->
+            <div class="form-box">
+                <h2>Envíanos un mensaje</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="ct-nombre" placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" id="ct-apellido" placeholder="Tu apellido">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="ct-correo" placeholder="tucorreo@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Asunto</label>
+                    <input type="text" id="ct-asunto" placeholder="¿Sobre qué nos escribes?">
+                </div>
+
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea id="ct-mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+
+                <button class="btn-enviar" onclick="enviarContacto()">Enviar mensaje</button>
+
+                <div class="msg-exito" id="ct-exito"> ¡Mensaje enviado! Nos pondremos en contacto contigo pronto.</div>
+                <div class="msg-error" id="ct-error"> Error al enviar. Por favor intenta de nuevo.</div>
+            </div>
+
+            <!-- INFO LATERAL -->
+            <div class="info-lateral">
+
+                <div class="info-card">
+                    <div class="info-icono">📧</div>
+                    <div class="info-texto">
+                        <h4>Correo</h4>
+                        <a href="mailto:contacto@rockstarposting.com">contacto@rockstarposting.com</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icono">🕐</div>
+                    <div class="info-texto">
+                        <h4>Horario de atención</h4>
+                        <p>Lunes a Viernes<br>8:00 AM  6:00 PM (CST)</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icono">⏱️</div>
+                    <div class="info-texto">
+                        <h4>Tiempo de respuesta</h4>
+                        <p>Respondemos en un máximo de 24 horas hábiles.</p>
+                    </div>
+                </div>
+
+                <div class="redes-card">
+                    <h4>Síguenos en redes</h4>
+                    <div class="redes-lista">
+                        <a href="#" class="red-item">
+                            <span><img src="facebook_icon.png" class="footer-icon" alt="Instagram"></span> Facebook — Rockstar Posting
+                        </a>
+                        <a href="#" class="red-item">
+                            <span><img src="instagram_icon.png" class="footer-icon" alt="Instagram"></span> Instagram — @rockstarposting
+                        </a>
+                        <a href="#" class="red-item">
+                            <span><img src="youtube_icon.png" class="footer-icon" alt="Instagram"></span> YouTube — Rockstar Posting
+                        </a>
+                        <a href="https://wa.me/50500000000" class="red-item" target="_blank">
+                            <span><img src="wasap_icon.png" class="footer-icon" alt="WhatsApp"></span> WhatsApp — Escríbeme
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="main-footer block">
+            <div class="footer-links">
+                <span>yavar smith cisneros perez</span>
+            </div>
+            <ul>
+                <li><a href="#"><img src="instagram_icon.png" class="footer-icon" alt="Instagram"></a></li>
+                <li><a href="#"><img src="facebook_icon.png" class="footer-icon" alt="Facebook"></a></li>
+                <li><a href="#"><img src="wasap_icon.png" class="footer-icon" alt="WhatsApp"></a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script>
+        async function enviarContacto() {
+            const nombre   = document.getElementById('ct-nombre').value.trim();
+            const apellido = document.getElementById('ct-apellido').value.trim();
+            const correo   = document.getElementById('ct-correo').value.trim();
+            const asunto   = document.getElementById('ct-asunto').value.trim();
+            const mensaje  = document.getElementById('ct-mensaje').value.trim();
+
+            if (!nombre || !correo || !asunto || !mensaje) {
+                alert('Por favor completa los campos obligatorios.');
+                return;
+            }
+
+            try {
+                const res = await fetch('http://localhost:3000/contacto', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, apellido, correo, asunto, mensaje })
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    document.getElementById('ct-exito').style.display = 'block';
+                    document.getElementById('ct-error').style.display = 'none';
+                    ['ct-nombre','ct-apellido','ct-correo','ct-asunto','ct-mensaje']
+                        .forEach(id => document.getElementById(id).value = '');
+                } else {
+                    document.getElementById('ct-error').style.display = 'block';
+                }
+            } catch (e) {
+                document.getElementById('ct-error').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
